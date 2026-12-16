@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кожоховская сельская библиотека — с. Кожохово, ул. Школьная, 1-1</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .top-ornament {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      object-position: center 65%;
+      display: block;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .news-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(128, 128, 128, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    body.dark .news-card,
+    [data-theme="dark"] .news-card {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+    }
+    .news-cover {
+      position: relative;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      color: #fff;
+      overflow: hidden;
+    }
+    .news-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .news-cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0.16));
+      z-index: 2;
+      pointer-events: none;
+    }
+    .news-cover-badge {
+      position: relative;
+      z-index: 3;
+      font-size: 0.76em;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(4px);
+    }
+    .news-cover-icon {
+      position: relative;
+      z-index: 3;
+      font-size: 2.5em;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    }
+    .news-cover.has-photo .news-cover-icon {
+      display: none;
+    }
+    .news-cover::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      bottom: -28px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 1;
+    }
+    .news-cover.has-photo::after {
+      display: none;
+    }
+    .news-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px 16px;
+    }
+    .news-title {
+      font-weight: 600;
+      font-size: 1.01em;
+      line-height: 1.42;
+    }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82em;
+      opacity: 0.8;
+    }
+    .news-source {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.15);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .event-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Положите файл картинки в папку img/ рядом с index.html -->
+  
+  <script>
+    (function () {
+      var topImg = document.getElementById('topOrnamentImg');
+      if (!topImg) return;
+      var fallbacks = [
+        topImg.getAttribute('data-alt-src'),
+        topImg.getAttribute('data-alt-src-2')
+      ].filter(Boolean);
+      var idx = 0;
+      topImg.addEventListener('error', function () {
+        if (idx < fallbacks.length) {
+          topImg.src = fallbacks[idx++];
+        } else {
+          topImg.style.display = 'none';
+        }
+      });
+    })();
+  </script>
+
+  <div class="ambient-bg">
+    <div class="blob blob-gold"></div>
+    <div class="blob blob-mint"></div>
+    <div class="blob blob-peach"></div>
+  </div>
+
+  <div class="toast-banner" id="toastBanner">Уведомление</div>
+
+  <header class="top-header">
+    <div class="wrap header-row">
+      <a href="#top" class="brand-box">
+        <span class="brand-badge">📖</span>
+        <span>
+          <strong class="brand-name" style="font-size:35px;">Кожоховская <em>библиотека</em></strong>
+          <small class="brand-place" style="font-size:25px;">с. Кожохово, ул. Школьная, 1-1</small>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="#top">Главная</a>
+          <a href="#catalog">Каталог</a>
+          <a href="#news">Новости KZ</a>
+          <a href="#periodicals">Газеты и журналы</a>
+          <a href="#events">Мероприятия</a>
+          <a href="#register">Запись</a>
+          <a href="#games">Игровая</a>
+          <a href="#contacts">Адрес</a>
+        </nav>
+        <button type="button" class="theme-btn" id="themeBtn">🌙 Тёмная</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- Приветственный блок и подбор книги -->
+    <section class="intro-block">
+      <div class="intro-card">
+        <div class="intro-text">
+          <span class="pill-tag">📍 с. Кожохово, ул. Школьная, 1-1</span>
+          <h1>Кожоховская сельская библиотека</h1>
+          <p>
+            Каталог из 100 книг с разборами, обновляемые новости Казахстана и выбранного города, газеты и журналы, афиша мероприятий, журнал читателей и игровая комната.
+          </p>
+
+          <div class="librarian-line" id="librarianContactLine">
+            <span class="lib-item"><strong>Библиотекарь:</strong> Богомолова Наталья Васильевна</span>
+            <span class="lib-sep">•</span>
+            <span class="lib-item"><strong>Телефон:</strong> <a href="tel:87776103893">87776103893</a></span>
+          </div>
+
+          <div class="intro-metrics">
+            <div class="metric-chip"><strong>42</strong> книги в каталоге</div>
+            <div class="metric-chip"><strong>KZ + Город</strong> ленты новостей</div>
+            <div class="metric-chip"><strong>4</strong> рабочие игры</div>
+            <div class="metric-chip"><strong>🪪</strong> Журнал читателей</div>
+          </div>
+        </div>
+
+        <div class="book-stack-art" aria-hidden="true">
+          <div class="spine-card s1">
+            <span>Классика</span>
+            <strong>Война и мир</strong>
+            <small>Л. Толстой</small>
+          </div>
+          <div class="spine-card s2">
+            <span>Фантастика</span>
+            <strong>Дюна</strong>
+            <small>Ф. Герберт</small>
+          </div>
+          <div class="spine-card s3">
+            <span>Детям</span>
+            <strong>Маленький принц</strong>
+            <small>А. де Сент-Экзюпери</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="pick-banner">
+        <div class="pick-info">
+          <span class="pick-tag">✨ Совет библиотекаря</span>
+          <h2 id="pickTitle">Загрузка книги...</h2>
+          <p id="pickDesc">Нажмите «Случайная книга» или откройте карточку книги.</p>
+        </div>
+        <div class="pick-btns">
+          <button type="button" class="btn-ghost" id="randomPickBtn">🎲 Случайная книга</button>
+          <button type="button" class="btn-gold" id="openPickBtn">Открыть книгу →</button>
+        </div>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="search-line">
+          <div class="input-wrap">
+            <span class="input-icon">🔍</span>
+            <input type="search" id="searchField" placeholder="Поиск по названию, автору, сюжету или героям..." />
+          </div>
+          <select id="sortField" aria-label="Сортировка книг">
+            <option value="default">Порядок: по умолчанию</option>
+            <option value="title-asc">Название: А → Я</option>
+            <option value="title-desc">Название: Я → А</option>
+            <option value="year-asc">Год: от ранних</option>
+            <option value="year-desc">Год: от новых</option>
+          </select>
+        </div>
+
+        <div class="filter-line">
+          <div class="genre-list" id="genreList">
+            <button type="button" class="genre-chip active" data-genre="all">Все книги</button>
+            <button type="button" class="genre-chip" data-genre="classic">Классика</button>
+            <button type="button" class="genre-chip" data-genre="scifi">Фантастика</button>
+            <button type="button" class="genre-chip" data-genre="children">Детям</button>
+            <button type="button" class="genre-chip" data-genre="detective">Детективы и приключения</button>
+            <button type="button" class="genre-chip" data-genre="science">Наука</button>
+            <button type="button" class="genre-chip" data-genre="favorites">⭐ Избранное (<span id="favBadge">0</span>)</button>
+          </div>
+          <div class="count-pill" id="catalogCount">Показано: 42 из 42</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Каталог книг -->
+    <section id="catalog" class="catalog-grid"></section>
+
+    <!-- Новости Казахстана и выбранного города -->
+    <section id="news" class="news-panel">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+        <h2 style="margin:0;font-size:1.4em">📰 Новости</h2>
+        <select id="news-city" aria-label="Город" style="padding:8px 10px;font-size:1em;border-radius:10px"></select>
+        <button type="button" id="news-refresh" class="small-btn">🔄 Обновить</button>
+        <small id="news-updated" style="opacity:.7"></small>
+      </div>
+      <div id="news-list">Загрузка…</div>
+    </section>
+
+    <script>
+    (function () {
+      var CITIES = [
+        ['kz', 'Весь Казахстан', 'Казахстан'],
+        ['astana', 'Астана', 'Астана'],
+        ['almaty', 'Алматы', 'Алматы'],
+        ['shymkent', 'Шымкент', 'Шымкент'],
+        ['karaganda', 'Караганда', 'Караганда'],
+        ['aktobe', 'Актобе', 'Актобе'],
+        ['taraz', 'Тараз', 'Тараз'],
+        ['pavlodar', 'Павлодар', 'Павлодар'],
+        ['oskemen', 'Усть-Каменогорск', 'Усть-Каменогорск OR Өскемен'],
+        ['semey', 'Семей', 'Семей'],
+        ['atyrau', 'Атырау', 'Атырау'],
+        ['kostanay', 'Костанай', 'Костанай'],
+        ['kyzylorda', 'Кызылорда', 'Кызылорда'],
+        ['oral', 'Уральск', 'Уральск OR Орал'],
+        ['petropavlovsk', 'Петропавловск', 'Петропавловск Казахстан'],
+        ['aktau', 'Актау', 'Актау'],
+        ['temirtau', 'Темиртау', 'Темиртау'],
+        ['turkistan', 'Туркестан', 'Туркестан'],
+        ['kokshetau', 'Кокшетау', 'Кокшетау'],
+        ['taldykorgan', 'Талдыкорган', 'Талдыкорган'],
+        ['ekibastuz', 'Экибастуз', 'Экибастуз'],
+        ['rudny', 'Рудный', 'Рудный Казахстан'],
+        ['zhezkazgan', 'Жезказган', 'Жезказган'],
+        ['balkhash', 'Балхаш', 'Балхаш']
+      ];
+
+      var SNAP_DATE = '16 декабря 2026';
+      var SNAPSHOT = {
+        kz: [
+          ['«Вы выполнили невероятно важную миссию»: Токаев выступил на церемонии подписания декларации по «Маршруту Трампа»', 'https://www.nur.kz/politics/universe/2468846-tokaev-prinyal-uchastie-v-ceremonii-podpisaniya-deklaracii-o-razvitii-marshruta-trampa/', 'Nur.kz', '16 декабря 2026'],
+          ['Токаев обратился к президенту UFC после анонса турниров в Казахстане', 'https://www.nur.kz/sport/mma/2468854-tokaev-obratilsya-k-prezidentu-ufc-posle-anonsa-turnirov-v-kazahstane/', 'Nur.kz', '16 декабря 2026'],
+          ['Токаев наградил Трампа орденом «Алтын Қыран»', 'https://www.nur.kz/politics/universe/2468848-tokaev-vruchil-trampu-vysshuyu-gosudarstvennuyu-nagradu-kazahstana-orden-altyn-qyran/', 'Nur.kz', '16 декабря 2026'],
+          ['Казахстан запускает крупнейшее в стране производство грузовой и дорожно-строительной техники', 'https://www.zakon.kz/ekonomika-biznes/6542236-kazakhstan-zapuskaet-krupneyshee-v-strane-proizvodstvo-gruzovoy-i-dorozhnostroitelnoy-tekhniki.html', 'Zakon.kz', '15 декабря 2026'],
+          ['Казатомпром будет поставлять уран американскому разработчику малых модульных реакторов', 'https://kapital.kz/economic/156928/kazatomprom-budet-postavlyat-uran-amerikanskomu-razrabotchiku-malyh-modulnyh-reaktorov.html', 'Kapital.kz', '15 декабря 2026'],
+          ['Жителей 10 городов Казахстана предупредили о неблагоприятных метеоусловиях', 'https://www.inform.kz/ru/zhiteley-10-gorodov-kazahstana-predupredili-o-zagryaznenii-vozduha-16-dekabrya-20b781a4', 'Казинформ', '16 декабря 2026']
+        ],
+        astana: [
+          ['7-летний мальчик из Астаны стал чемпионом мира по шахматам', 'https://www.zakon.kz/sport/6542224-7letniy-malchik-iz-astany-stal-chempionom-mira-po-shakhmatam.html', 'Zakon.kz', '16 декабря 2026'],
+          ['Школьников второй смены отправили на «дистанционку» в Астане', 'https://www.zakon.kz/obshestvo/6542190-shkolnikov-vtoroy-smeny-otpravili-na-distantsionku-v-astane.html', 'Zakon.kz', '16 декабря 2026'],
+          ['В Казахстан вернулся 21-летний Данил molodoy Голубенко — чемпион мейджора по CS 2', 'https://www.zakon.kz/sport/6542183-v-kazakhstan-vernulsya-21letniy-danil-molodoy-golubenko--chempion-meydzhora-po-CS-2.html', 'Zakon.kz', '16 декабря 2026'],
+          ['Педагог из Астаны вошёл в топ-50 лучших учителей мира', 'https://www.zakon.kz/obshestvo/6542117-pedagog-iz-astany-voshel-v-top50-luchshikh-uchiteley-mira.html', 'Zakon.kz', '14 декабря 2026'],
+          ['В Астане изымут земельные участки для строительства школы', 'https://www.zakon.kz/pravo/6542098-v-astane-izymut-zemelnye-uchastki-dlya-stroitelstva-shkoly.html', 'Zakon.kz', '14 декабря 2026']
+        ],
+        almaty: [
+          ['Алматы готовится к снегопадам и морозам до −16°С: коммунальные службы вывели технику на дежурство', 'https://www.zakon.kz/obshestvo/6542210-almaty-gotovitsya-k-snegopadam-i-morozam-do-16C.html', 'Zakon.kz', '15 декабря 2026'],
+          ['Зимний сезон на льду: где в Алматы работают бесплатные катки', 'https://mail.kz/ru/news/kz-news/zimnyaya-skazka-na-ldu-gde-besplatno-pokatatsya-na-konkah-v-almaty', 'Mail.kz', '16 декабря 2026'],
+          ['Утренний сводный обзор погоды и обстановки: в Алматы зафиксировано −15°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026']
+        ],
+        shymkent: [
+          ['35-летие Независимости: ещё 15 семей переселены в рамках модернизации района «Зелёная балка»', 'https://www.gov.kz/org/shymkent/press/news/details/1350440?lang=ru', 'Акимат Шымкента', '15 декабря 2026'],
+          ['В Шымкенте торжественно отметили 35-летие Независимости Казахстана', 'https://www.gov.kz/org/shymkent/press/news/details/1350359?lang=ru', 'Акимат Шымкента', '15 декабря 2026'],
+          ['35-летие Независимости: 1 658 семей получили ключи от новых квартир в Шымкенте', 'https://www.gov.kz/org/shymkent/press/news/details/1349999?lang=ru', 'Акимат Шымкента', '15 декабря 2026'],
+          ['35-летие Независимости: в Шымкенте открылись пять новых производств', 'https://www.gov.kz/org/shymkent/press/news/details/1348279?lang=ru', 'Акимат Шымкента', '12 декабря 2026']
+        ],
+        karaganda: [
+          ['Казахстан запускает крупнейшее в стране производство грузовой и дорожно-строительной техники', 'https://www.zakon.kz/ekonomika-biznes/6542236-kazakhstan-zapuskaet-krupneyshee-v-strane-proizvodstvo-gruzovoy-i-dorozhnostroitelnoy-tekhniki.html', 'Zakon.kz', '15 декабря 2026'],
+          ['Qarmet укрепляет партнёрство с предприятиями Карагандинской области', 'https://www.zakon.kz/obshestvo/6541809-Qarmet-ukreplyaet-partnerstvo-s-predpriyatiyami-karagandinskoy-oblasti.html', 'Zakon.kz', '11 декабря 2026'],
+          ['В Qarmet стартовал второй этап газификации комбината', 'https://www.zakon.kz/ekonomika-biznes/6541723-v-Qarmet-startoval-vtoroy-etap-gazifikatsii-kombinata.html', 'Zakon.kz', '10 декабря 2026'],
+          ['Караганда вошла в число городов с предупреждением о неблагоприятных метеоусловиях', 'https://tv7.kz/ru/projects/news-ru/53971-smog-nakryl-srazu-neskolko-gorodov-kazahstana/', 'Seven News', '15 декабря 2026']
+        ],
+        aktobe: [
+          ['В Актобе открыли специальный детский сад на 300 мест, построенный за счёт возвращённых активов', 'https://www.zakon.kz/sobytiia/6540217-v-aktobe-otkryli-spetsialnyy-detskiy-sad-na-300-mest-postroennyy-za-schet-vozvrashchennykh-aktivov.html', 'Zakon.kz', '27 ноября 2026'],
+          ['В Актобе объявлено предупреждение о неблагоприятных метеоусловиях', 'https://tv7.kz/ru/projects/news-ru/53971-smog-nakryl-srazu-neskolko-gorodov-kazahstana/', 'Seven News', '15 декабря 2026'],
+          ['Вечерняя сводка по регионам Казахстана: температура в Актобе составила −19°С', 'https://24.kz/ru/news/vypuski-novostej/812338-vypusk-novostej-20-00-ot-15-12-2026', '24KZ', '15 декабря 2026']
+        ],
+        taraz: [
+          ['В Жамбылской области введены ограничения движения автотранспорта из-за непогоды', 'https://www.inform.kz/ru/kakie-trassi-kazahstana-otkriti-izakriti-16dekabrya-3a60d44b', 'Казинформ', '16 декабря 2026'],
+          ['Ограничения движения затронули трассы на границе Жамбылской и Туркестанской областей', 'https://liter.kz/dvizhenie-transporta-ogranichili-na-granitse-dvukh-regionov-kazakhstana-1797341217/', 'Liter.kz', '15 декабря 2026'],
+          ['Сводка погодных условий по регионам: в Таразе зафиксировано −12°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026']
+        ],
+        pavlodar: [
+          ['Сводка по регионам Казахстана: в Павлодаре температура воздуха опустилась до −20°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026'],
+          ['Утверждена схема развития территорий до 2050 года с выделением кластера Павлодар — Аксу — Экибастуз', 'https://kz24.news/news/infrastruktura/utverdili-novye-orientiry-razvitiya-gorodov-i-syol-do-2050-goda.html', 'KZ24', '11 декабря 2026'],
+          ['Все 17 областей Казахстана предупредили о штормовом ухудшении погоды в декабре', 'https://dknews.kz/ru/v-strane/413247-vse-17-oblastey-kazahstana-pod-ugrozoy-nepogody-chto', 'DKNews', '11 декабря 2026']
+        ],
+        oskemen: [
+          ['Сводка по регионам Казахстана: в Усть-Каменогорске зафиксировано −15°С', 'https://24.kz/ru/news/vypuski-novostej/812234-vypusk-novostej-12-00-ot-15-12-2026', '24KZ', '15 декабря 2026'],
+          ['Новая схема развития территорий до 2050 года обозначила ориентиры для группы Усть-Каменогорск — Семей', 'https://kz24.news/news/infrastruktura/utverdili-novye-orientiry-razvitiya-gorodov-i-syol-do-2050-goda.html', 'KZ24', '11 декабря 2026'],
+          ['В регионах Казахстана объявлено предупреждение об ухудшении погодных условий', 'https://dknews.kz/ru/v-strane/413247-vse-17-oblastey-kazahstana-pod-ugrozoy-nepogody-chto', 'DKNews', '11 декабря 2026']
+        ],
+        semey: [
+          ['В области Абай из-за непогоды введены ограничения движения на ряде трасс республиканского значения', 'https://infohub.kz/ru/article/zapret-dvijeniia-dizelnyh-mashin-trassy-abai', 'Infohub.kz', '15 декабря 2026'],
+          ['Утренняя сводка новостей: в Семее зафиксировано −18°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026'],
+          ['В схеме территориального развития до 2050 года выделена агломерационная группа Усть-Каменогорск — Семей', 'https://kz24.news/news/infrastruktura/utverdili-novye-orientiry-razvitiya-gorodov-i-syol-do-2050-goda.html', 'KZ24', '11 декабря 2026']
+        ],
+        atyrau: [
+          ['Новые месторождения, газовые проекты и расширение НПЗ: о чём глава «КазМунайГаза» доложил Токаеву', 'https://www.zakon.kz/ekonomika-biznes/6539622-novye-mestorozhdeniya-gazovye-proekty-i-rasshirenie-npz-o-chem-glava-kazmunaygaza-dolozhil-tokaevu.html', 'Zakon.kz', '23 ноября 2026'],
+          ['Республиканские сводки погоды и трасс по регионам Казахстана', 'https://dknews.kz/ru/v-strane/413247-vse-17-oblastey-kazahstana-pod-ugrozoy-nepogody-chto', 'DKNews', '11 декабря 2026']
+        ],
+        kostanay: [
+          ['Утренняя сводка новостей: в Костанае зафиксировано −24°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026'],
+          ['Костанай включён в новые территориальные ориентиры развития городов и сёл до 2050 года', 'https://kz24.news/news/infrastruktura/utverdili-novye-orientiry-razvitiya-gorodov-i-syol-do-2050-goda.html', 'KZ24', '11 декабря 2026']
+        ],
+        kyzylorda: [
+          ['Утренняя сводка новостей: в Кызылорде зафиксировано −14°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026'],
+          ['В регионах Казахстана объявлено предупреждение о непогоде и метелях', 'https://dknews.kz/ru/v-strane/413247-vse-17-oblastey-kazahstana-pod-ugrozoy-nepogody-chto', 'DKNews', '11 декабря 2026']
+        ],
+        oral: [
+          ['Утренняя сводка новостей: в Уральске зафиксировано −11°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026'],
+          ['Сводка по регионам Казахстана: в Уральске отмечено −11°С', 'https://24.kz/ru/news/vypuski-novostej/812338-vypusk-novostej-20-00-ot-15-12-2026', '24KZ', '15 декабря 2026']
+        ],
+        petropavlovsk: [
+          ['Утренняя сводка новостей: в Петропавловске зафиксировано −20°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026'],
+          ['Петропавловск попал в число городов с предупреждением о неблагоприятных метеоусловиях', 'https://tv7.kz/ru/projects/news-ru/53971-smog-nakryl-srazu-neskolko-gorodov-kazahstana/', 'Seven News', '15 декабря 2026']
+        ],
+        aktau: [
+          ['Вечерняя сводка по регионам Казахстана: в Актау зафиксировано −3°С', 'https://24.kz/ru/news/vypuski-novostej/812338-vypusk-novostej-20-00-ot-15-12-2026', '24KZ', '15 декабря 2026'],
+          ['В регионах Казахстана объявлено штормовое предупреждение об ухудшении погоды', 'https://dknews.kz/ru/v-strane/413247-vse-17-oblastey-kazahstana-pod-ugrozoy-nepogody-chto', 'DKNews', '11 декабря 2026']
+        ],
+        temirtau: [
+          ['Темиртау вошёл в число городов с предупреждением о неблагоприятных метеоусловиях', 'https://tv7.kz/ru/projects/news-ru/53971-smog-nakryl-srazu-neskolko-gorodov-kazahstana/', 'Seven News', '15 декабря 2026'],
+          ['На участке автодороги Караганда — Астана со стороны Темиртау фиксировались сложные дорожные условия из-за непогоды', 'https://www.zakon.kz/obshestvo/6541926-345-mashin-zastryali-a-avtobus-s-passazhirami-sletel-v-kyuvet-nepogoda-paralizovala-dorogi-kazakhstana.html', 'Zakon.kz', '12 декабря 2026']
+        ],
+        turkistan: [
+          ['В Туркестанской области введены ограничения движения на трассе республиканского значения из-за погоды', 'https://liter.kz/dvizhenie-transporta-ogranichili-na-granitse-dvukh-regionov-kazakhstana-1797341217/', 'Liter.kz', '15 декабря 2026'],
+          ['Утренняя сводка новостей: в Туркестане зафиксировано −5°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026']
+        ],
+        kokshetau: [
+          ['Утренняя сводка новостей: в Кокшетау зафиксировано −17°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026'],
+          ['Сводка по трассам и погоде: в Кокшетау фиксировались зимние морозы', 'https://www.inform.kz/ru/kakie-trassi-kazahstana-otkriti-izakriti-11dekabrya-c94db928', 'Казинформ', '11 декабря 2026']
+        ],
+        taldykorgan: [
+          ['Утренняя сводка новостей: в Талдыкоргане зафиксировано −21°С', 'https://24.kz/ru/news/vypuski-novostej/812412-vypusk-novostej-08-00-ot-16-12-2026', '24KZ', '16 декабря 2026'],
+          ['Жителей 10 городов Казахстана, включая Талдыкорган, предупредили о неблагоприятных метеоусловиях', 'https://www.inform.kz/ru/zhiteley-10-gorodov-kazahstana-predupredili-o-zagryaznenii-vozduha-16-dekabrya-20b781a4', 'Казинформ', '16 декабря 2026']
+        ],
+        ekibastuz: [
+          ['Утверждена схема развития территорий до 2050 года с выделением кластера Павлодар — Аксу — Экибастуз', 'https://kz24.news/news/infrastruktura/utverdili-novye-orientiry-razvitiya-gorodov-i-syol-do-2050-goda.html', 'KZ24', '11 декабря 2026'],
+          ['Лента региональных новостей по Экибастузу', 'https://www.inform.kz/tag/ekibastuz_t12094', 'Казинформ', '3 декабря 2026']
+        ],
+        rudny: [
+          ['Костанайская область и Рудный в новой схеме территориального развития до 2050 года', 'https://kz24.news/news/infrastruktura/utverdili-novye-orientiry-razvitiya-gorodov-i-syol-do-2050-goda.html', 'KZ24', '11 декабря 2026'],
+          ['Республиканская сводка по погодным условиям в декабре', 'https://dknews.kz/ru/v-strane/413247-vse-17-oblastey-kazahstana-pod-ugrozoy-nepogody-chto', 'DKNews', '11 декабря 2026']
+        ],
+        zhezkazgan: [
+          ['Сводка по регионам и трассам Казахстана: в Жезказгане отмечались зимние морозы', 'https://www.inform.kz/ru/kakie-trassi-kazahstana-otkriti-izakriti-11dekabrya-c94db928', 'Казинформ', '11 декабря 2026'],
+          ['Штормовое предупреждение об ухудшении погоды в регионах Казахстана', 'https://dknews.kz/ru/v-strane/413247-vse-17-oblastey-kazahstana-pod-ugrozoy-nepogody-chto', 'DKNews', '11 декабря 2026']
+        ],
+        balkhash: [
+          ['В Балхаше прошла акция «Народный юрист» по вопросам семейного права и жилья', 'https://www.zakon.kz/stati/6541894-narodnyy-yurist-v-balkhashe-ot-semeynykh-sporov-do-problem-s-avariynym-zhilem.html', 'Zakon.kz', '11 декабря 2026'],
+          ['Штормовое предупреждение по областям Казахстана в декабре', 'https://dknews.kz/ru/v-strane/413247-vse-17-oblastey-kazahstana-pod-ugrozoy-nepogody-chto', 'DKNews', '11 декабря 2026']
+        ]
+      };
+
+      var REFRESH_MS = 10 * 60 * 1000;
+      var CACHE_MS = 10 * 60 * 1000;
+      var IMG_CACHE_MS = 24 * 60 * 60 * 1000;
+      var MAX_ITEMS = 30;
+
+      var sel = document.getElementById('news-city');
+      var list = document.getElementById('news-list');
+      var upd = document.getElementById('news-updated');
+      var btn = document.getElementById('news-refresh');
+
+      sel.innerHTML = CITIES.map(function (c) {
+        return '<option value="' + c[0] + '">' + c[1] + '</option>';
+      }).join('');
+      try {
+        var saved = localStorage.getItem('newsCity');
+        if (saved) sel.value = saved;
+      } catch (e) {}
+      if (!sel.value) sel.value = 'kz';
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+        });
+      }
+      function fmt(ts) {
+        if (!ts) return '';
+        return new Date(ts).toLocaleString('ru-RU', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
+      }
+
+      function getNewsVisual(title) {
+        var t = String(title || '').toLowerCase();
+        if (/мороз|снег|метел|погод|шторм|метео|смог|°c|°с|температур|льду|каток/.test(t)) {
+          return { label: 'Погода и зима', icon: '❄️', bg: 'linear-gradient(135deg, #1d4ed8, #0ea5e9)' };
+        }
+        if (/трасс|дорог|транспорт|движен|машин|автобус|авиа|поезд/.test(t)) {
+          return { label: 'Транспорт и дороги', icon: '🛣️', bg: 'linear-gradient(135deg, #334155, #0284c7)' };
+        }
+        if (/школ|учител|педагог|детск|сад|образован|дистанционк/.test(t)) {
+          return { label: 'Образование', icon: '🎓', bg: 'linear-gradient(135deg, #0f766e, #14b8a6)' };
+        }
+        if (/чемпион|шахмат|спорт|ufc|турнир|cs 2|мейджор/.test(t)) {
+          return { label: 'Спорт и победы', icon: '🏆', bg: 'linear-gradient(135deg, #b45309, #f59e0b)' };
+        }
+        if (/производств|завод|экономик|уран|газ|нефт|нпз|инвестиц|предприят|qarmet/.test(t)) {
+          return { label: 'Экономика', icon: '🏭', bg: 'linear-gradient(135deg, #1e3a8a, #4f46e5)' };
+        }
+        if (/токаев|независимост|акимат|посол|декларац|орден/.test(t)) {
+          return { label: 'Политика и страна', icon: '🇰🇿', bg: 'linear-gradient(135deg, #0369a1, #0d9488)' };
+        }
+        return { label: 'События региона', icon: '📰', bg: 'linear-gradient(135deg, #13315c, #2a9d8f)' };
+      }
+
+      var PROXIES = [
+        function (u) { return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); },
+        function (u) { return 'https://corsproxy.io/?url=' + encodeURIComponent(u); },
+        function (u) { return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); },
+        function (u) { return 'https://thingproxy.freeboard.io/fetch/' + u; }
+      ];
+
+      function getWithTimeout(url, ms) {
+        return new Promise(function (resolve, reject) {
+          var done = false;
+          var t = setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, ms);
+          fetch(url).then(function (r) {
+            if (!r.ok) throw new Error('http ' + r.status);
+            return r.text();
+          }).then(function (txt) {
+            if (done) return; done = true; clearTimeout(t); resolve(txt);
+          }).catch(function (e) {
+            if (done) return; done = true; clearTimeout(t); reject(e);
+          });
+        });
+      }
+
+      function fetchViaProxies(targetUrl, timeoutMs, validator) {
+        var i = 0, errors = [];
+        function next() {
+          if (i >= PROXIES.length) {
+            return Promise.reject(new Error(errors.join('; ') || 'ошибка загрузки'));
+          }
+          var url = PROXIES[i++](targetUrl);
+          return getWithTimeout(url, timeoutMs || 10000).then(function (txt) {
+            if (validator && !validator(txt)) throw new Error('неподходящий ответ');
+            return txt;
+          }).catch(function (e) {
+            errors.push(e.message);
+            return next();
+          });
+        }
+        return next();
+      }
+
+      function resolveUrl(base, rel) {
+        if (!rel) return '';
+        try {
+          var u = new URL(rel, base);
+          if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+        } catch (e) {}
+        return '';
+      }
+
+      function extractOgImage(html, pageUrl) {
+        if (!html) return '';
+        var m = html.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["'][^>]*>/i)
+             || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]*>/i);
+        if (!m || !m[1]) return '';
+        var raw = m[1].replace(/&amp;/g, '&').trim();
+        return resolveUrl(pageUrl, raw);
+      }
+
+      function viaMicrolink(pageUrl) {
+        var apiUrl = 'https://api.microlink.io/?url=' + encodeURIComponent(pageUrl);
+        return getWithTimeout(apiUrl, 9000).then(function (txt) {
+          var d = JSON.parse(txt);
+          var img = d && d.data && d.data.image && d.data.image.url ? d.data.image.url : '';
+          return resolveUrl(pageUrl, img);
+        }).catch(function () {
+          return '';
+        });
+      }
+
+      function readImgCache(link) {
+        try {
+          var raw = localStorage.getItem('news_img_' + encodeURIComponent(link));
+          if (!raw) return null;
+          var d = JSON.parse(raw);
+          if (Date.now() - d.when > IMG_CACHE_MS) return null;
+          return d.img || '';
+        } catch (e) { return null; }
+      }
+
+      function writeImgCache(link, imgUrl) {
+        try {
+          localStorage.setItem('news_img_' + encodeURIComponent(link), JSON.stringify({ when: Date.now(), img: imgUrl || '' }));
+        } catch (e) {}
+      }
+
+      function clearImgCache() {
+        try {
+          var keys = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('news_img_') === 0) keys.push(k);
+          }
+          keys.forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) {}
+      }
+
+      function loadArticleImage(link) {
+        if (!link) return Promise.resolve('');
+        var cached = readImgCache(link);
+        if (cached !== null) return Promise.resolve(cached);
+
+        return viaMicrolink(link).then(function (img) {
+          if (img) {
+            writeImgCache(link, img);
+            return img;
+          }
+          return fetchViaProxies(link, 8000, function (txt) {
+            return txt.indexOf('<') !== -1;
+          }).then(function (html) {
+            var og = extractOgImage(html, link);
+            writeImgCache(link, og);
+            return og;
+          }).catch(function () {
+            writeImgCache(link, '');
+            return '';
+          });
+        });
+      }
+
+      function applyImageToCard(card, imgUrl) {
+        if (!card || !imgUrl) return;
+        var cover = card.querySelector('.news-cover');
+        if (!cover || cover.querySelector('img.news-photo')) return;
+        var img = document.createElement('img');
+        img.className = 'news-photo';
+        img.alt = '';
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.src = imgUrl;
+        img.addEventListener('load', function () {
+          cover.classList.add('has-photo');
+        });
+        img.addEventListener('error', function () {
+          img.remove();
+          cover.classList.remove('has-photo');
+        });
+        cover.insertBefore(img, cover.firstChild);
+      }
+
+      function hydrateCardImages(items) {
+        var queue = items.slice(0, 12);
+        var idx = 0;
+        var concurrency = 3;
+
+        function worker() {
+          if (idx >= queue.length) return Promise.resolve();
+          var item = queue[idx++];
+          var card = list.querySelector('.news-card[data-idx="' + item._idx + '"]');
+          return loadArticleImage(item.link).then(function (imgUrl) {
+            if (imgUrl && card && document.body.contains(card)) {
+              applyImageToCard(card, imgUrl);
+            }
+          }).then(worker);
+        }
+
+        var workers = [];
+        for (var c = 0; c < concurrency; c++) {
+          workers.push(worker());
+        }
+        return Promise.all(workers);
+      }
+
+      function splitTitle(raw) {
+        var title = raw, source = '';
+        var k = raw.lastIndexOf(' - ');
+        if (k > 0) { title = raw.slice(0, k); source = raw.slice(k + 3); }
+        return { title: title, source: source };
+      }
+
+      function parseXml(xmlText) {
+        var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        var nodes = doc.getElementsByTagName('item');
+        var items = [];
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var get = function (name) {
+            var e = n.getElementsByTagName(name)[0];
+            return e ? e.textContent.trim() : '';
+          };
+          var title = get('title');
+          var source = get('source');
+          var suffix = ' - ' + source;
+          if (source && title.slice(-suffix.length) === suffix) {
+            title = title.slice(0, -suffix.length);
+          } else if (!source) {
+            var sp = splitTitle(title); title = sp.title; source = sp.source;
+          }
+          var ts = Date.parse(get('pubDate')) || 0;
+          items.push({ title: title, link: get('link'), source: source, ts: ts, date: fmt(ts) });
+        }
+        return items;
+      }
+
+      function viaRss2Json(rssUrl) {
+        var url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+        return getWithTimeout(url, 15000).then(function (txt) {
+          var d = JSON.parse(txt);
+          if (d.status !== 'ok' || !d.items) throw new Error('rss2json: ' + (d.message || 'нет данных'));
+          return d.items.map(function (it) {
+            var sp = splitTitle(it.title || '');
+            var ts = Date.parse(String(it.pubDate || '').replace(' ', 'T') + 'Z') || 0;
+            return { title: sp.title, link: it.link, source: sp.source, ts: ts, date: fmt(ts) };
+          });
+        });
+      }
+
+      function fetchItems(rssUrl) {
+        return fetchViaProxies(rssUrl, 12000, function (txt) {
+          if (txt.indexOf('<item') === -1) return false;
+          return parseXml(txt).length > 0;
+        }).then(function (txt) {
+          return parseXml(txt);
+        }).catch(function (e) {
+          return viaRss2Json(rssUrl).catch(function (e2) {
+            throw new Error(e.message + '; ' + e2.message);
+          });
+        });
+      }
+
+      function renderItems(items) {
+        if (!items.length) {
+          list.innerHTML = '<div style="padding:14px;opacity:.75;">Новостей пока нет.</div>';
+          return;
+        }
+        var prepared = items.map(function (n, i) {
+          return { title: n.title, link: n.link, source: n.source, ts: n.ts, date: n.date, _idx: i };
+        });
+
+        list.innerHTML = '<div class="news-grid">' + prepared.map(function (n) {
+          var vis = getNewsVisual(n.title);
+          return (
+            '<a class="news-card" data-idx="' + n._idx + '" href="' + esc(n.link) + '" target="_blank" rel="noopener">' +
+              '<div class="news-cover" style="background:' + vis.bg + '">' +
+                '<div class="news-cover-scrim"></div>' +
+                '<span class="news-cover-badge">' + esc(vis.label) + '</span>' +
+                '<span class="news-cover-icon" aria-hidden="true">' + vis.icon + '</span>' +
+              '</div>' +
+              '<div class="news-body">' +
+                '<div class="news-title">' + esc(n.title) + '</div>' +
+                '<div class="news-meta">' +
+                  '<span class="news-source">' + esc(n.source || 'СМИ') + '</span>' +
+                  '<span>' + esc(n.date || '') + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('') + '</div>';
+
+        hydrateCardImages(prepared);
+      }
+
+      function snapshotItems(key) {
+        var s = SNAPSHOT[key];
+        if (!s) return null;
+        return s.map(function (r) { return { title: r[0], link: r[1], source: r[2], date: r[3] }; });
+      }
+
+      function readCache(key) {
+        try { return JSON.parse(localStorage.getItem('news_' + key)); } catch (e) { return null; }
+      }
+      function writeCache(key, items) {
+        try { localStorage.setItem('news_' + key, JSON.stringify({ when: Date.now(), items: items })); } catch (e) {}
+      }
+
+      function load(force) {
+        var key = sel.value || 'kz';
+        try { localStorage.setItem('newsCity', key); } catch (e) {}
+        var city = CITIES.filter(function (c) { return c[0] === key; })[0] || CITIES[0];
+
+        if (force) {
+          clearImgCache();
+        }
+
+        var cached = readCache(key);
+        if (!force && cached && Date.now() - cached.when < CACHE_MS) {
+          renderItems(cached.items);
+          upd.textContent = 'обновлено ' + fmt(cached.when);
+          return;
+        }
+
+        var snap = snapshotItems(key);
+        if (cached && !force) {
+          renderItems(cached.items);
+          upd.textContent = 'обновляю…';
+        } else if (snap) {
+          renderItems(snap);
+          upd.textContent = 'сохранённые на ' + SNAP_DATE + ' • обновляю…';
+        } else {
+          list.textContent = 'Загрузка…';
+          upd.textContent = '';
+        }
+
+        var q = '(' + city[2] + ') when:7d';
+        var rss = 'https://news.google.com/rss/search?q=' + encodeURIComponent(q) + '&hl=ru&gl=KZ&ceid=KZ:ru';
+
+        fetchItems(rss).then(function (items) {
+          items.sort(function (a, b) { return b.ts - a.ts; });
+          items = items.slice(0, MAX_ITEMS);
+          writeCache(key, items);
+          renderItems(items);
+          upd.textContent = 'обновлено ' + fmt(Date.now());
+        }).catch(function (e) {
+          if (cached) {
+            renderItems(cached.items);
+            upd.textContent = 'сохранённые • обновлено ' + fmt(cached.when);
+          } else if (snap) {
+            upd.textContent = 'сохранённые новости на ' + SNAP_DATE + ' (онлайн-обновление недоступно)';
+          } else {
+            list.innerHTML = 'Не удалось загрузить новости.<br><small>Причина: ' + esc(e.message) + '</small>';
+          }
+        });
+      }
+
+      sel.addEventListener('change', function () { load(false); });
+      btn.addEventListener('click', function () { load(true); });
+      load(true);
+      setInterval(function () { load(true); }, REFRESH_MS);
+    })();
+    </script>
+
+    <!-- Газеты и журналы -->
+    <section id="periodicals" class="periodicals-panel">
+      <div class="panel-top">
+        <div>
+          <span class="kicker">Периодические издания</span>
+          <h2>📰 Газеты и журналы</h2>
+          <p class="panel-sub">Свежие номера районных газет, детских и научно-популярных журналов для чтения в зале.</p>
+        </div>
+        <div class="genre-list" id="pressFilterList">
+          <button type="button" class="press-chip active" data-press="all">Все издания</button>
+          <button type="button" class="press-chip" data-press="newspaper">Газеты</button>
+          <button type="button" class="press-chip" data-press="magazine">Журналы</button>
+          <button type="button" class="press-chip" data-press="kids">Детские</button>
+        </div>
+      </div>
+
+      <div id="periodicalsGrid" class="periodicals-grid"></div>
+    </section>
+
+    <!-- Мероприятия -->
+    <section id="events" class="events-panel">
+      <div class="panel-top">
+        <div>
+          <span class="kicker">Афиша библиотеки</span>
+          <h2>📅 Мероприятия</h2>
+          <p class="panel-sub">Ближайшие встречи, чтения и кружки в библиотеке.</p>
+        </div>
+      </div>
+
+      <div class="events-list">
+        <article class="event-card" data-event-id="ev-1" data-default-photo="img/event-1.jpg" data-fallback-title="Мастер-классы с книгами">
+          <img src="D:\library-Markov\библ.jpeg" alt="Мастер-классы с книгами" class=""D:\library-Markov\библ.jpeg"" />
+          <span class="event-date">19 декабря 2026 • 11:00</span>
+          <h3>Мастер-классы с книгами</h3>
+          <p>Дети читают короткую историю и сразу делают поделку, закладку или открытку по её мотивам.</p>
+          <div class="event-photo-actions">
+            <label class="small-btn">
+              📷 Своё фото
+              <input type="file" accept="image/jpeg,image/png,image/webp" class="event-photo-input" hidden />
+            </label>
+            <button type="button" class="small-btn event-photo-reset" style="display: none;">↩ По умолчанию</button>
+          </div>
+        </article>
+
+        <article class="event-card" data-event-id="ev-2" data-default-photo="img/event-2.jpg" data-fallback-title="Квесты и викторины">
+          <img src="D:\library-Markov\библиотека.jpeg"alt="Квесты и викторины" class="D:\library-Markov\библиотека.jpeg" />
+          <span class="event-date">26 декабря 2026 • 13:00</span>
+          <h3>Квесты и викторины</h3>
+          <p>Командные игры по залам с загадками, поиском подсказок в книгах и небольшими призами.</p>
+          <div class="event-photo-actions">
+            <label class="small-btn">
+              📷 Своё фото
+              <input type="file" accept="image/jpeg,image/png,image/webp" class="event-photo-input" hidden />
+            </label>
+            <button type="button" class="small-btn event-photo-reset" style="display: none;">↩ По умолчанию</button>
+          </div>
+        </article>
+
+        <article class="event-card" data-event-id="ev-3" data-default-photo="img/event-3.jpg" data-fallback-title="Громкие чтения и театр теней">
+          <img src="D:\library-Markov\WhatsApp Image 2026-12-16 at 08.53.52.jpeg" alt="Громкие чтения и театр теней" class="D:\library-Markov\WhatsApp Image 2026-12-16 at 08.53.52.jpeg" />
+          <span class="event-date">2 декабря 2026 • 10:00</span>
+          <h3>Громкие чтения и театр теней</h3>
+          <p>Чтение по ролям, кукольные мини-сценки или показ сказок на проекторе для младших школьников.</p>
+          <div class="event-photo-actions">
+            <label class="small-btn">
+              📷 Своё фото
+              <input type="file" accept="image/jpeg,image/png,image/webp" class="event-photo-input" hidden />
+            </label>
+            <button type="button" class="small-btn event-photo-reset" style="display: none;">↩ По умолчанию</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <script>
+    (function () {
+      function makeSvgFallback(label) {
+        var safe = String(label || 'Мероприятие').replace(/[<>&"]/g, '');
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="#13315c"/><stop offset="100%" stop-color="#2a9d8f"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="600" height="320" fill="url(#g)"/>' +
+            '<text x="300" y="150" text-anchor="middle" fill="#fffaf0" font-family="sans-serif" font-size="24" font-weight="700">' + safe + '</text>' +
+            '<text x="300" y="186" text-anchor="middle" fill="#e8b85c" font-family="sans-serif" font-size="15">Кожоховская сельская библиотека</text>' +
+          '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      document.querySelectorAll('#events .event-card').forEach(function (card) {
+        var id = card.getAttribute('data-event-id');
+        var defSrc = card.getAttribute('data-default-photo') || '';
+        var fallbackTitle = card.getAttribute('data-fallback-title') || (card.querySelector('h3') ? card.querySelector('h3').textContent : 'Мероприятие');
+        var img = card.querySelector('img.event-photo');
+        var input = card.querySelector('.event-photo-input');
+        var resetBtn = card.querySelector('.event-photo-reset');
+        if (!img) return;
+
+        var storageKey = 'event_photo_' + id;
+        var saved = null;
+        try { saved = localStorage.getItem(storageKey); } catch (e) {}
+
+        function setSrc(src, isCustom) {
+          img.dataset.fallbackApplied = '';
+          img.src = src;
+          if (resetBtn) resetBtn.style.display = isCustom ? '' : 'none';
+        }
+
+        img.addEventListener('error', function () {
+          if (img.dataset.fallbackApplied === '1') return;
+          img.dataset.fallbackApplied = '1';
+          img.src = makeSvgFallback(fallbackTitle);
+        });
+
+        if (saved) {
+          setSrc(saved, true);
+        } else if (defSrc) {
+          setSrc(defSrc, false);
+        }
+
+        if (input) {
+          input.addEventListener('change', function () {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              var dataUrl = String(reader.result || '');
+              try { localStorage.setItem(storageKey, dataUrl); } catch (e) {}
+              setSrc(dataUrl, true);
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            try { localStorage.removeItem(storageKey); } catch (e) {}
+            if (input) input.value = '';
+            setSrc(defSrc, false);
+          });
+        }
+      });
+    })();
+    </script>
+
+    <!-- Запись и журнал -->
+    <section id="register" class="journal-panel">
+      <div class="journal-grid">
+        <div class="form-box">
+          <span class="kicker">Читательский билет</span>
+          <h2>🪪 Записаться в библиотеку</h2>
+          <p class="panel-sub">Заполните анкету — запись сразу появится в журнале ниже.</p>
+
+          <form id="signupForm" class="signup-form">
+            <label class="field-item">
+              <span>Имя и фамилия *</span>
+              <input type="text" id="fieldName" required placeholder="Например: Смирнов Артём" />
+            </label>
+
+            <div class="two-cols">
+              <label class="field-item">
+                <span>Возраст / класс</span>
+                <input type="text" id="fieldAge" placeholder="Например: 12 лет / 6 класс" />
+              </label>
+              <label class="field-item">
+                <span>Телефон *</span>
+                <input type="text" id="fieldPhone" required placeholder="+7 (___) ___-__-__" />
+              </label>
+            </div>
+
+            <label class="field-item">
+              <span>Желаемая книга или издание</span>
+              <input type="text" id="fieldBook" placeholder="Название книги, газеты, журнала или «Запись в зал»" />
+            </label>
+
+            <button type="submit" class="btn-green full-w">✅ Добавить в журнал читателей</button>
+          </form>
+        </div>
+
+        <div class="log-box">
+          <div class="log-top">
+            <div>
+              <span class="kicker">Журнал учёта</span>
+              <h3>📋 Записавшиеся (<span id="journalTotal">0</span>)</h3>
+            </div>
+            <div class="log-btns">
+              <button type="button" class="small-btn" id="downloadJournalBtn">📥 Скачать .txt</button>
+              <button type="button" class="small-btn danger" id="wipeJournalBtn">🗑️ Очистить</button>
+            </div>
+          </div>
+          <div id="journalList" class="log-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Игровая комната -->
+    <section id="games" class="games-panel">
+      <div class="panel-top">
+        <div>
+          <span class="kicker">Досуг в библиотеке</span>
+          <h2>🎮 Игровая комната</h2>
+          <p class="panel-sub">Выберите игру и режим: против компьютера или вдвоём на одном экране.</p>
+        </div>
+
+        <div class="game-tabs-bar" role="tablist">
+          <button type="button" class="g-tab active" data-game="checkers">⚪ Шашки</button>
+          <button type="button" class="g-tab" data-game="chess">♟️ Шахматы</button>
+          <button type="button" class="g-tab" data-game="puzzle">🧩 Пазлы</button>
+          <button type="button" class="g-tab" data-game="ttt">❌⭕ Крестики-нолики</button>
+        </div>
+      </div>
+
+      <div class="arena-layout">
+        <div class="board-frame">
+          <div id="playArea" class="play-area"></div>
+        </div>
+
+        <aside class="game-side">
+          <div class="status-box">
+            <span class="side-kicker">Состояние игры</span>
+            <h3 id="currentGameTitle">Русские шашки</h3>
+            <div class="turn-badge" id="currentTurnBadge">⚪ Ход белых</div>
+            <p class="side-tip" id="currentGameTip">Нажмите на белую шашку, чтобы выбрать ход.</p>
+          </div>
+
+          <div class="side-actions">
+            <label class="select-field" id="modeFieldBox">
+              <span>Режим игры:</span>
+              <select id="playModeSelect">
+                <option value="bot">🤖 Против компьютера</option>
+                <option value="pvp">👥 Вдвоём</option>
+              </select>
+            </label>
+            <button type="button" class="btn-gold full-w" id="restartGameBtn">🔄 Новая партия</button>
+          </div>
+
+          <div class="score-strip" id="scoreStrip">
+            <div><strong>Сбито белых:</strong> <span id="wTakenVal">0</span></div>
+            <div><strong>Сбито чёрных:</strong> <span id="bTakenVal">0</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Контакты и адрес -->
+    <section id="contacts" class="info-cards">
+      <article class="info-card highlight-card">
+        <div class="info-ico">📍</div>
+        <h3>Адрес библиотеки</h3>
+        <p>с. Кожохово, ул. Школьная, 1-1</p>
+        <button type="button" class="small-btn" id="copyAddrBtn">📋 Скопировать адрес</button>
+      </article>
+
+      <article class="info-card">
+        <div class="info-ico">👩🏫</div>
+        <h3>Библиотекарь и телефон</h3>
+        <p style="font-size:15px; font-weight:normal;">Библиотекарь: Богомолова Наталья Васильевна</p>
+        <p style="font-size:15px; font-weight:normal;">Телефон: 87776103893</p>
+      </article>
+
+      <article class="info-card">
+        <div class="info-ico">🕒</div>
+        <h3>Режим работы</h3>
+        <p>Вт–Сб: 08:00–17:30 (перерыв 12:00–13:30). Вс, Пн — выходной.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Кожоховская сельская библиотека • Библиотекарь: Богомолова Наталья Васильевна • Тел.: 87776103893</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- Модальное окно книги -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button type="button" class="modal-x" id="closeModalBtn" aria-label="Закрыть">✕</button>
+
+      <div class="modal-grid">
+        <div class="modal-cover-col">
+          <div class="cover-mockup" id="coverMockup">
+            <div class="cover-top">
+              <span id="coverBadge">Классика</span>
+              <span id="coverYr">1869</span>
+            </div>
+            <div class="cover-mid" id="coverName">Название</div>
+            <div class="cover-bot" id="coverWriter">Автор</div>
+          </div>
+          <div class="avail-pill">В наличии в библиотеке</div>
+          <button type="button" class="side-action-btn" id="modalFavToggle">⭐ В избранное</button>
+          <button type="button" class="side-action-btn primary" id="modalTakeBook">📖 Заказать в журнале</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="meta-line">
+            <span class="chip-genre" id="detailGenre">Классика</span>
+            <span id="detailYear">• 1869 г.</span>
+            <span id="detailPages">• 1300 стр.</span>
+          </div>
+          <h2 id="detailTitle">Название книги</h2>
+          <div id="detailAuthor" class="detail-author">Автор</div>
+          <blockquote id="detailQuote" class="detail-quote">Цитата</blockquote>
+
+          <div class="detail-tabs">
+            <button type="button" class="d-tab active" data-pane="plot">Сюжет</button>
+            <button type="button" class="d-tab" data-pane="heroes">Герои</button>
+            <button type="button" class="d-tab" data-pane="meaning">Смысл</button>
+          </div>
+
+          <div class="detail-panes">
+            <div class="d-pane active" id="pane-plot"></div>
+            <div class="d-pane" id="pane-heroes"></div>
+            <div class="d-pane" id="pane-meaning"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Игра «Найди пару» -->
+  <script>
+(function () {
+  var POOL = [
+    '📖','📚','🔖','🖋️','🕯️','🗝️','🎓','📜','🖼️','🔍',
+    '🦉','🦊','🦌','🐼','🐻','🐰','🐿️','🦁','🐯','🐸','🐧','🐢','🐝','🦋','🐞','🐬','🐘','🦒','🐶','🐱','🐴','🐮','🐷','🐑','🐓','🦆','🦅','🐍','🐙','🦀','🐠','🐳','🦓',
+    '🌙','⭐','☀️','🌈','❄️','🔥','🌸','🌻','🍀','🍁','🌵','🌲','🎃','🎄','⛄','🌊','🏔️','🌋','🏝️','🌍',
+    '🍎','🍐','🍊','🍓','🍒','🍉','🍇','🍋','🥕','🌽','🍄','🍪','🍩','🍕','🍔',
+    '⚽','🎈','🎁','🎵','🚀','⛵','🚲','🏰','⏰','💎','🧩','🎨','⚓','☂️',
+    '🎻','🎺','🥁','🔔','🧲','🔭','🔑','✏️','📷','💡','🎲','🧸','👑','🎩','🧭','⛺'
+  ];
+  var LEVELS = [['Лёгкий • 6 пар', 6, 4], ['Средний • 8 пар', 8, 4], ['Сложный • 10 пар', 10, 5]];
+
+  var bag = [];
+  function draw(n) {
+    if (bag.length < n) {
+      var rest = POOL.filter(function (x) { return bag.indexOf(x) < 0; });
+      rest.sort(function () { return Math.random() - 0.5; });
+      bag = bag.concat(rest);
+    }
+    return bag.splice(0, n);
+  }
+
+  var css =
+    '.mem-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}' +
+    '.mem-bar select,.mem-bar button{padding:8px 12px;border-radius:10px;border:1px solid #9bb8c4;background:#fff;color:#0b2545;font:inherit;font-size:14px;cursor:pointer}' +
+    '.mem-stat{margin-left:auto;font-weight:600;font-size:14px}' +
+    '.mem-wrap{position:relative;max-width:560px;margin:0 auto}' +
+    '.mem-grid{display:grid;gap:10px}' +
+    '.mem-card{aspect-ratio:3/4;perspective:700px;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.mem-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}' +
+    '.mem-card.open .mem-in,.mem-card.ok .mem-in{transform:rotateY(180deg)}' +
+    '.mem-face{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 8px rgba(0,0,0,.25)}' +
+    '.mem-back{background:linear-gradient(145deg,#13315c,#2a9d8f);color:#e8b85c;font-size:28px;border:2px solid #e8b85c}' +
+    '.mem-front{background:#fffaf0;transform:rotateY(180deg);font-size:clamp(28px,7vw,48px)}' +
+    '.mem-card.ok .mem-front{background:#e6f7ee;box-shadow:0 0 0 3px #2a9d8f}' +
+    '.mem-win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;background:rgba(11,37,69,.94);color:#fff;padding:20px 28px;border-radius:16px;text-align:center;font-size:18px;line-height:1.5}' +
+    '.mem-win button{margin-top:10px;padding:8px 16px;border:0;border-radius:10px;background:#e8b85c;color:#0b2545;font:inherit;font-weight:700;cursor:pointer}' +
+    '.arena-layout.mem-mode{display:block!important}' +
+    '.arena-layout.mem-mode .game-side{display:none!important}' +
+    '.arena-layout.mem-mode .board-frame{height:auto!important;aspect-ratio:auto!important;overflow:visible!important;max-width:none!important;width:100%!important}' +
+    '.mem-mode #playArea{display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important}';
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt) e.textContent = txt;
+    return e;
+  }
+  function fmt(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function getBest(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setBest(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function mount(box) {
+    box.innerHTML = '';
+    var bar = el('div', 'mem-bar'), wrap = el('div', 'mem-wrap'), stat = el('div', 'mem-stat');
+    var sel = document.createElement('select');
+    LEVELS.forEach(function (l, i) { sel.add(new Option(l[0], i)); });
+    sel.value = 1;
+    var again = el('button', '', '🔀 Заново');
+    again.type = 'button';
+    bar.appendChild(sel); bar.appendChild(again); bar.appendChild(stat);
+    box.appendChild(bar); box.appendChild(wrap);
+
+    var first = null, lock = false, moves = 0, found = 0, total = 0, t0 = 0, timer = null;
+
+    function upd() {
+      stat.textContent = '👣 ' + moves + '  ⏱ ' + (t0 ? fmt(Date.now() - t0) : '0:00') + '  🧩 ' + found + '/' + total;
+    }
+
+    function start() {
+      clearInterval(timer);
+      wrap.innerHTML = '';
+      first = null; lock = false; moves = 0; found = 0; t0 = 0;
+      var lv = LEVELS[sel.value];
+      total = lv[1];
+      var icons = draw(total);
+      var deck = icons.concat(icons).sort(function () { return Math.random() - 0.5; });
+      var grid = el('div', 'mem-grid');
+      grid.style.gridTemplateColumns = 'repeat(' + lv[2] + ',1fr)';
+      deck.forEach(function (ic) {
+        var card = el('div', 'mem-card');
+        card.dataset.k = ic;
+        var inn = el('div', 'mem-in');
+        inn.appendChild(el('div', 'mem-face mem-back', '📖'));
+        inn.appendChild(el('div', 'mem-face mem-front', ic));
+        card.appendChild(inn);
+        card.addEventListener('click', function () { flip(card); });
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+      var best = getBest('memBest' + total);
+      if (best) {
+        var r = el('div', '', '🏆 Рекорд: ' + best + ' ходов');
+        r.style.cssText = 'text-align:center;margin-top:10px;font-size:14px';
+        wrap.appendChild(r);
+      }
+      upd();
+    }
+
+    function flip(card) {
+      if (lock || card.classList.contains('open') || card.classList.contains('ok')) return;
+      if (!t0) { t0 = Date.now(); timer = setInterval(upd, 500); }
+      card.classList.add('open');
+      if (!first) { first = card; return; }
+      moves++;
+      var a = first, b = card;
+      first = null;
+      if (a.dataset.k === b.dataset.k) {
+        a.classList.remove('open'); b.classList.remove('open');
+        a.classList.add('ok'); b.classList.add('ok');
+        found++;
+        upd();
+        if (found === total) win();
+      } else {
+        lock = true;
+        setTimeout(function () {
+          a.classList.remove('open'); b.classList.remove('open');
+          lock = false;
+        }, 800);
+      }
+      upd();
+    }
+
+    function win() {
+      clearInterval(timer);
+      var key = 'memBest' + total, best = getBest(key), rec = '';
+      if (!best || moves < +best) { setBest(key, moves); rec = '<br>🏆 Новый рекорд!'; }
+      var w = el('div', 'mem-win');
+      w.innerHTML = '🎉 Все пары найдены!<br>Ходов: ' + moves + ' • Время: ' + fmt(Date.now() - t0) + rec + '<br>';
+      var b = el('button', '', 'Играть ещё');
+      b.type = 'button';
+      b.onclick = start;
+      w.appendChild(b);
+      wrap.appendChild(w);
+    }
+
+    sel.addEventListener('change', start);
+    again.addEventListener('click', start);
+    start();
+  }
+
+  var puzTab = document.querySelector('.g-tab[data-game="puzzle"]');
+  if (puzTab) puzTab.textContent = '🃏 Найди пару';
+
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest('.g-tab');
+    if (!tab) return;
+    var lay = document.querySelector('.arena-layout');
+    var isMem = tab.dataset.game === 'puzzle';
+    if (lay) lay.classList.toggle('mem-mode', isMem);
+    if (isMem) {
+      e.stopPropagation();
+      document.querySelectorAll('.g-tab').forEach(function (t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      mount(document.getElementById('playArea'));
+    }
+  }, true);
+})();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
